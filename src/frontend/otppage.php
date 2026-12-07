@@ -30,24 +30,10 @@ $mysqli->query($query);
 else{
   $mysqli->query($query2);
 }
-//require_once "vendor/autoload.php";
-//use Twilio\Rest\Client;
 $phone = substr($phone, 3);
 include('way2sms-api.php');
-sendWay2SMS ( 'xxxxx' , 'xxxxx' , $phone , 'The otp is: '.$otp);
+sendWay2SMS ( getenv('SMS_USERNAME') , getenv('SMS_PASSWORD') , $phone , 'The otp is: '.$otp);
 
-/*$account_sid = "xxxxx";
-$auth_token = "xxxxx";
-$twilio_phone_number = "xxxxx";
-
- $client = new Client($account_sid, $auth_token);
-$client->messages->create(
-   $phone,
-    array(
-        "from" => $twilio_phone_number,
-        "body" => "the otp is ".$otp,
-    )
- );*/
 
 
 ?>
